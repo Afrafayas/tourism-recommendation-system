@@ -1,0 +1,34 @@
+{% extends 'travelagencyindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="addbudget">
+  <table width="200" border="1">
+    <tr>
+      <th scope="col">Place</th>
+      <th scope="col">Duration</th>
+      <th scope="col">Amount</th>
+      <th scope="col">&nbsp;</th>
+    </tr>
+     {% for i in val %}
+  <tr>
+    <td>{{ i.place_id.place_name }}</td>
+    <td>{{ i.duration }}</td>
+    <td>{{ i.amount }}</td>
+    <td><p><a href="{%  url  'editbudget' id=i.id %}">Edit</a></p>
+     <p><a href="{% url 'deletebudget' id=i.id  %}">Delete</a></p></td>
+
+  </tr>
+    {% endfor %}
+    <tr>
+      <td colspan="4"><label>
+        <div align="center">
+          <input name="Submit" type="submit" class="style1" value="Add" required/>
+          </div>
+      </label></td>
+    </tr>
+  </table>
+  <div align="center"></div>
+</form>
+</body>
+{%  endblock %}

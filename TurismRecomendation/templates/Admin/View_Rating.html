@@ -1,0 +1,25 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="">
+<table  class="table table-striped">
+  <tr>
+    <th scope="col">Username</th>
+    <th scope="col">Place</th>
+
+    <th scope="col">Rating</th>
+    <th scope="col">Date</th>
+  </tr>
+ {% for i in val %}
+      <tr>         <td> {{ i.user_id.first_name}} {{ i.user_id.last_name }}</td>
+         <td> {{ i.place_id.place_name }}</td>
+
+         <td> {{ i.rating }}</td>
+         <td> {{ i.date}}</td>
+
+          {% endfor  %}
+  </tr>
+</table>
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+<body>
+<table  class="table table-striped">
+  <tr>
+    <th scope="col">TA Name </th>
+    <th scope="col">TA Place </th>
+    <th scope="col">PA Post </th>
+    <th scope="col">TA Pin </th>
+    <th scope="col">TA Email </th>
+    <th scope="col">TA Latitude </th>
+      <th scope="col">TA Longitude </th>
+
+      <th scope="col">TA Phone </th>
+
+
+    <th scope="col">&nbsp;</th>
+  </tr>
+
+     {% for i in val %}
+      <tr>
+         <td> {{ i.ta_name }}</td>
+         <td> {{ i.ta_place}}</td>
+         <td> {{ i.ta_post}}</td>
+         <td> {{ i.ta_pin }}</td>
+         <td> {{ i.ta_mail }}</td>
+         <td> {{ i.latitude }}</td>
+         <td> {{ i.longitude }}</td>
+         <td> {{ i.ta_phone }}</td>
+
+
+    <td>{% if i.login_id.type == 'pending'  %}
+
+
+        <p><a href="{% url 'approveTA' id=i.login_id.id %}">Approve</a></p>
+      <p><a href="{% url 'rejectTA' id=i.login_id.id %}">Reject</a></p>
+        {% elif i.login_id.type == 'reject'  %} rejected
+        {% else %}accepted
+        {% endif %}
+    <p><a href="http://maps.google.com/maps?q={{i.latitude}},{{i.longitude}}" class="btn btn-success">Track</a></p>
+
+    </td>
+  {% endfor  %}
+  </tr>
+</table>
+</body>
+{% endblock %}

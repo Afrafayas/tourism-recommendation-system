@@ -1,0 +1,72 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="expertreg"#about>
+  <table table class="table-striped">
+    <tr>
+      <th width="166" scope="row">Username</th>
+      <td width="151"><label>
+        <input type="text" name="textfield" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Password</th>
+      <td><label>
+        <input type="password" name="textfield2" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Firstname</th>
+      <td><label>
+        <input type="text" name="textfield3" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Lastname</th>
+      <td><label>
+        <input type="text" name="textfield4" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Place</th>
+      <td><label>
+        <input type="text" name="textfield5" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Post</th>
+      <td><label>
+        <input type="text" name="textfield6" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Pin</th>
+      <td><label>
+        <input type="text" name="textfield7" required />
+      </label></td>
+    </tr>
+
+
+
+    <tr>
+      <th scope="row">Phone</th>
+      <td><label>
+        <input type="text" name="textfield9" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Date of Birth </th>
+      <td><label>
+        <input type="text" name="textfield10" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th colspan="2" scope="row"><label>
+      <input name="Submit" type="submit" class="style1" value="Add" class="btn btn-success" required/>
+      </label></th>
+    </tr>
+  </table>
+</form>
+
+</body>
+{% endblock %}

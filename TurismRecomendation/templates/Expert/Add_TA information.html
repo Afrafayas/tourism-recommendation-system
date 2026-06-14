@@ -1,0 +1,61 @@
+{% extends 'expertindex.html' %}
+{% block body %}
+
+
+<body>
+<div align="center"></div>
+<form id="form1" name="form1" method="post" action="taAdd#about">
+  <table table class="table-striped">
+    <tr>
+      <th width="166" scope="row">TA Name </th>
+      <td width="91"><label>
+        <input type="text" name="textfield" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">TA Place </th>
+      <td><input type="text" name="textfield2" required /></td>
+    </tr>
+    <tr>
+      <th scope="row">TA Post</th>
+      <td><input type="text" name="textfield3" required/></td>
+    </tr>
+    <tr>
+      <th scope="row">TA Pin </th>
+      <td><input type="text" name="textfield4" required /></td>
+    </tr>
+
+       <tr>
+      <th scope="row">TA Username </th>
+      <td><input type="text" name="textfield5" required /></td>
+      </tr>
+       <tr>
+      <th scope="row">TA Password </th>
+      <td><input type="text" name="textfield6" required /></td>
+      </tr>
+     <tr>
+      <th scope="row">Email</th>
+      <td><input type="text" name="textfield7" required /></td>
+    </tr>
+    <tr>
+      <th scope="row">Latitude</th>
+      <td><input type="text" name="textfield8" required /></td>
+    </tr>
+    <tr>
+      <th scope="row">Longitude</th>
+      <td><input type="text" name="textfield9" required /></td>
+    </tr>
+    <tr>
+      <th scope="row">Phone</th>
+      <td><input type="text" name="textfield10" required /></td>
+    </tr>
+    <tr>
+      <th colspan="2" scope="row">
+        <input type="submit" name="Submit" value="Add"  class="btn btn-success" required/>      <strong>
+        <label></label>
+        </strong>       </th>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

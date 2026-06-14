@@ -1,0 +1,41 @@
+{% extends 'expertindex.html' %}
+{% block body %}
+
+
+<body>
+<form id="form1" name="form1" method="post" action="">
+  <table table class="table-striped">
+    <tr>
+      <th scope="col">TA Name </th>
+      <th scope="col">TA Place </th>
+      <th scope="col">TA post </th>
+      <th scope="col">TA Pin </th>
+      <th scope="col">Latitude</th>
+      <th scope="col">Longitude</th>
+      <th scope="col">TA Phone </th>
+      <th scope="col">Email</th>
+      <th scope="col">&nbsp;</th>
+    </tr>
+   <tr>
+      {% for i in val %}
+      <tr>
+         <td> {{ i.ta_name }}</td>
+         <td> {{ i.ta_place}}</td>
+         <td> {{ i.ta_post}}</td>
+         <td> {{ i.ta_pin }}</td>
+         <td> {{ i.ta_mail }}</td>
+         <td> {{ i.latitude }}</td>
+         <td> {{ i.longitude }}</td>
+         <td> {{ i.ta_phone }}</td>
+        <td>
+            {% if i.login_id.type == 'pending' %}PENDING{% elif i.login_id.type == 'travel_agency' %}<p><a href="{%  url  'blockTA' id=i.login_id.id %}">Block</a></p>
+            {% else %}
+           <p><a href="{% url 'unblockTA' id=i.login_id.id  %}">Unblock</a></p>
+        {% endif %}</td>
+
+          {% endfor  %}
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

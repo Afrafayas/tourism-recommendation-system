@@ -1,0 +1,53 @@
+{% extends 'expertindex.html' %}
+{% block body %}
+
+<body>
+
+
+</body><div align="center"></div>
+<form id="form1" name="form1" method="post" action="{% url 'updateTA' %}#about">
+  <table table class="table-striped">
+    <tr>
+      <th width="166" scope="row">TA Name </th>
+      <td width="91"><label>
+        <input type="text" name="textfield" value="{{ val.ta_name }}" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">TA Place </th>
+      <td><input type="text" name="textfield2" value="{{ val.ta_place }}" required /></td>
+    </tr>
+    <tr>
+      <th scope="row">TA Post</th>
+      <td><input type="text" name="textfield3" value="{{ val.ta_post }}" required/></td>
+    </tr>
+    <tr>
+      <th scope="row">TA Pin </th>
+      <td><input type="text" name="textfield4" value="{{ val.ta_pin }}" required /></td>
+    </tr>
+
+    <tr>
+      <th scope="row">Email</th>
+      <td><input type="text" name="textfield7" value="{{ val.ta_mail }}" required/></td>
+    </tr>
+    <tr>
+      <th scope="row">Latitude</th>
+      <td><input type="text" name="textfield8" value="{{ val.latitude }}" required  /></td>
+    </tr>
+    <tr>
+      <th scope="row">Longitude</th>
+      <td><input type="text" name="textfield9"  value="{{ val.longitude}}" required/></td>
+    </tr>
+    <tr>
+      <th scope="row">Phone</th>
+      <td><input type="text" name="textfield10"  value="{{ val.ta_phone}}" required /></td>
+    </tr>
+    <tr>
+      <th colspan="2" scope="row">
+        <input type="submit" name="Submit" value="Update" class="btn btn-success" required /> <strong>
+        <label></label>
+        </strong>       </th>
+    </tr>
+  </table>
+</form>
+{% endblock %}

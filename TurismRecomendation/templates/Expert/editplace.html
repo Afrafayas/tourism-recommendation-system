@@ -1,0 +1,54 @@
+{% extends 'expertindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="{% url 'updateplace' %}#about" enctype="multipart/form-data">
+  <table table class="table-striped">
+    <tr>
+      <th scope="row">Category</th>
+      <td><label>
+        <select name="select">
+            {% for i in val1 %}
+            <option value="{{ i.id }}"> {{ i.cat_name }}</option>
+
+            {% endfor  %}
+        </select>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row"><strong>Place name</strong></th>
+      <td><label>
+        <input type="text" name="textfield" value="{{ val.place_name }}" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th > photo </th>
+      <td><label>
+        <input type= "file" name="file" value="{{ val.photo }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">video</th>
+      <td><input type="file" name="file2" value="{{ val.video }}" required/></td>
+    </tr>
+    <tr>
+      <th scope="row">description</th>
+      <td><input type="text" name="textfield2" value="{{ val.description }}" required /></td>
+    </tr>
+    <tr>
+      <th scope="row">Latitude</th>
+      <td><input type="text" name="textfield3"  value="{{ val.latitude }}" required /></td>
+    </tr>
+    <tr>
+      <th scope="row">longitude</th>
+      <td><input type="text" name="textfield4"  value="{{ val.longitude }}" required/></td>
+    </tr>
+       <tr>
+      <th colspan="2" scope="row"><label>
+        <input type="submit" name="Submit" value="Update" class="btn btn-success" required/>
+      </label></th>
+      </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

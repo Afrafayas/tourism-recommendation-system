@@ -1,0 +1,60 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="{% url 'updateexpert' %}#about">
+  <table table class="table-striped">
+
+    <tr>
+      <th scope="row">Firstname</th>
+      <td><label>
+        <input type="text" name="textfield3" value="{{ val.first_name }}" required />
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Lastname</th>
+      <td><label>
+        <input type="text" name="textfield4"  value="{{ val.last_name }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Place</th>
+      <td><label>
+        <input type="text" name="textfield5"  value="{{ val.place_name }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Post</th>
+      <td><label>
+        <input type="text" name="textfield6"  value="{{ val.post }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Pin</th>
+      <td><label>
+        <input type="text" name="textfield7" value="{{ val.pin }}" required />
+      </label></td>
+    </tr>
+
+
+    <tr>
+      <th scope="row">Phone</th>
+      <td><label>
+        <input type="text" name="textfield9"  value="{{ val.phone }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th scope="row">Date of Birth </th>
+      <td><label>
+        <input type="text" name="textfield10"  value="{{ val.dob }}" required/>
+      </label></td>
+    </tr>
+    <tr>
+      <th colspan="2" scope="row"><label>
+      <input name="Submit" type="submit" class="style1" value="update" class="btn btn-success" />
+      </label></th>
+    </tr>
+  </table>
+</form>
+
+</body>
+{% endblock %}

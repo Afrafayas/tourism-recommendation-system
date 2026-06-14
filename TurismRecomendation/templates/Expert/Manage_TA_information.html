@@ -1,0 +1,47 @@
+{% extends 'expertindex.html' %}
+{% block body %}
+
+<body>
+<form id="form1" name="form1" method="post" action="addtainformation#about">
+
+  <table class="table table-striped">
+    <tr>
+      <th scope="col">Ta Name </th>
+      <th scope="col">Ta Place </th>
+      <th scope="col">Ta Post </th>
+      <th scope="col">Ta Pin </th>
+      <th scope="col"> Email </th>
+
+      <th scope="col">Latitude</th>
+      <th scope="col">Longitude</th>
+      <th scope="col">Ta Phone</th>
+    </tr>
+          {% for i in val %}
+      <tr>
+         <td> {{ i.ta_name }}</td>
+         <td> {{ i.ta_place}}</td>
+         <td> {{ i.ta_post}}</td>
+         <td> {{ i.ta_pin }}</td>
+         <td> {{ i.ta_mail }}</td>
+         <td> {{ i.latitude }}</td>
+         <td> {{ i.longitude }}</td>
+         <td> {{ i.ta_phone }}</td>
+        <td><p><a href="{%  url  'editTA' id=i.id %}">Edit</a></p>
+           <p><a href="{% url 'deleteTA' id=i.id  %}">Delete</a></p></td>
+
+          {% endfor  %}
+      </tr>
+
+     <tr>
+    <td colspan="7">
+      <label>
+      <div align="center">
+        <input name="Submit" type="submit" class="style1" value="Add" class="btn btn-success" required />
+      </div>
+      </label>
+      </td>
+  </tr>
+</table>
+ </form>
+</body>
+{% endblock %}

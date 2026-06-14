@@ -1,0 +1,50 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#<style type="text/css">#}
+{#<!--#}
+{#.style1 {font-weight: bold}#}
+{#-->#}
+{#</style>#}
+{#</head>#}
+{% extends 'adminindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="expertadd#about">
+  <table class="table table-striped">
+    <tr>
+
+      <th scope="col">Name </th>
+
+      <th scope="col">Address</th>
+
+
+      <th scope="col">Phone</th>
+      <th scope="col">Date of birth </th>
+      <th scope="col">&nbsp;</th>
+    </tr>
+      {% for i in val  %}
+    <tr>
+
+      <td>&nbsp;{{ i.first_name }} {{ i.last_name }}</td>
+      <td>&nbsp;{{ i.place }}{{ i.post }} {{ i.pin }}</td>
+
+      <td>{{ i.phone }}</td>
+      <td>{{ i.dob}}</td>
+      <td><p><a href="{%  url  'editexpert' id=i.id %}#about">Edit</a></p>
+      <p><a href="{% url 'deleteexpert' id=i.login_id.id  %}">Delete</a></p></td>
+    </tr>
+      {% endfor  %}
+    <tr align="center">
+      <td colspan="10"><label>
+        <div align="center">
+          <input name="Submit" type="submit" value="Add" class="btn btn-success" required/>
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}

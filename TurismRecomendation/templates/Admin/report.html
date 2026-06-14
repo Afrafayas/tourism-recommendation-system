@@ -1,0 +1,32 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="{% url 'reprt1' %}">
+<table  class="table table-striped">
+    <tr class="bg-secondary"><th colspan="2" style="font-color:white;"><font color="white"> Start Date  : </font><input type="date" name="d1" value="{{sd}}"></th>
+        <th colspan="3"><font color="white"> End Date :</font> <input type="date" name="d2" value="{{ed}}">
+    <input type="submit" name="b1" value="SEARCH" class="btn btn-light"></th></tr>
+  <tr>
+    <th scope="col">Username</th>
+    <th scope="col">Place</th>
+    <th scope="col">No.of Seats</th>
+    <th scope="col">Date</th>
+    <th scope="col">Status</th>
+  </tr>
+     {% for i in val %}
+
+      <tr>
+          <td> {{ i.user_id.first_name}} {{ i.user_id.last_name }}</td>
+         <td> {{ i.place_id.place_name }}</td>
+         <td> {{ i.no_of_seats }}</td>
+         <td> {{ i.date}}</td>
+                   <td> {{ i.status}}</td>
+
+     </tr>
+
+    {% endfor  %}
+
+</table>
+</form>
+</body>
+{% endblock %}
